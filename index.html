@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_589d0eecd6507813925688a60ad97211 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/1.4.2/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/1.4.2/Control.FullScreen.min.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.66.2/L.Control.Locate.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.66.2/L.Control.Locate.min.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_589d0eecd6507813925688a60ad97211" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_589d0eecd6507813925688a60ad97211 = L.map(
+                "map_589d0eecd6507813925688a60ad97211",
+                {
+                    center: [41.65, 9.05],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 9,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+            L.control.scale().addTo(map_589d0eecd6507813925688a60ad97211);
+
+            
+
+        
+    
+            var tile_layer_841fd29b28e41e425032a51fc1a0ed8b = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var tile_layer_d2cf23e1d9211249973bcca676f448f1 = L.tileLayer(
+                "https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"http://cartodb.com/attributions\"\u003eCartoDB\u003c/a\u003e, CartoDB \u003ca href =\"http://cartodb.com/attributions\"\u003eattributions\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var tile_layer_6d7b84c514b7e4953f90b90c9c0ccb9e = L.tileLayer(
+                "https://cartodb-basemaps-{s}.global.ssl.fastly.net/dark_all/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"http://cartodb.com/attributions\"\u003eCartoDB\u003c/a\u003e, CartoDB \u003ca href =\"http://cartodb.com/attributions\"\u003eattributions\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var feature_group_7ba1e3027c01a4bac0b6d510581cb1ee = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_69e0e9ce514eb8be31e9e6966777d4d3 = L.marker(
+                [41.919, 8.7386],
+                {}
+            ).addTo(feature_group_7ba1e3027c01a4bac0b6d510581cb1ee);
+        
+    
+            var icon_5192f8f8dc7a3103c2460f0adf5b0b02 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_69e0e9ce514eb8be31e9e6966777d4d3.setIcon(icon_5192f8f8dc7a3103c2460f0adf5b0b02);
+        
+    
+        var popup_104bd8b60803a8303818667bf269f21d = L.popup({"maxWidth": "100%"});
+
+        
+            var html_39dfa7d5764c55a006d1a57f3715e84a = $(`<div id="html_39dfa7d5764c55a006d1a57f3715e84a" style="width: 100.0%; height: 100.0%;"><b>1. Ajaccio (arrivée)</b><br><i>Lundi</i><br>Vieille ville, Palais Fesch, Parata au coucher du soleil.</div>`)[0];
+            popup_104bd8b60803a8303818667bf269f21d.setContent(html_39dfa7d5764c55a006d1a57f3715e84a);
+        
+
+        marker_69e0e9ce514eb8be31e9e6966777d4d3.bindPopup(popup_104bd8b60803a8303818667bf269f21d)
+        ;
+
+        
+    
+    
+            marker_69e0e9ce514eb8be31e9e6966777d4d3.bindTooltip(
+                `<div>
+                     1. Ajaccio (arrivée) (Lundi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_f22621c4deb8c54b0e09525bc98ce9a2 = L.marker(
+                [41.915, 8.579],
+                {}
+            ).addTo(feature_group_7ba1e3027c01a4bac0b6d510581cb1ee);
+        
+    
+            var icon_a84c2b371a587b9080c0ff5341ec1b3e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_f22621c4deb8c54b0e09525bc98ce9a2.setIcon(icon_a84c2b371a587b9080c0ff5341ec1b3e);
+        
+    
+        var popup_59dcf7314af9805fb432bf2935060d8b = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2ce63fd7179ff159a44fbd6f56476b65 = $(`<div id="html_2ce63fd7179ff159a44fbd6f56476b65" style="width: 100.0%; height: 100.0%;"><b>2. Pointe de la Parata / Îles Sanguinaires</b><br><i>Lundi</i><br>Promenade littorale face aux Sanguinaires; mini-croisière possible.</div>`)[0];
+            popup_59dcf7314af9805fb432bf2935060d8b.setContent(html_2ce63fd7179ff159a44fbd6f56476b65);
+        
+
+        marker_f22621c4deb8c54b0e09525bc98ce9a2.bindPopup(popup_59dcf7314af9805fb432bf2935060d8b)
+        ;
+
+        
+    
+    
+            marker_f22621c4deb8c54b0e09525bc98ce9a2.bindTooltip(
+                `<div>
+                     2. Pointe de la Parata / Îles Sanguinaires (Lundi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_db76729635aea0efcca032c6824692e4 = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_8a449329b7ad8092b9f6698690170546 = L.marker(
+                [41.694, 8.889],
+                {}
+            ).addTo(feature_group_db76729635aea0efcca032c6824692e4);
+        
+    
+            var icon_f9089831f5212d4647f67b41046cf336 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_8a449329b7ad8092b9f6698690170546.setIcon(icon_f9089831f5212d4647f67b41046cf336);
+        
+    
+        var popup_dadedad7575d2adf0762d8a6a34089b4 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4d0aabcf1e6459246201c93d98250179 = $(`<div id="html_4d0aabcf1e6459246201c93d98250179" style="width: 100.0%; height: 100.0%;"><b>3. Filitosa (site préhistorique)</b><br><i>Mardi</i><br>Statues-menhirs emblématiques de la préhistoire corse.</div>`)[0];
+            popup_dadedad7575d2adf0762d8a6a34089b4.setContent(html_4d0aabcf1e6459246201c93d98250179);
+        
+
+        marker_8a449329b7ad8092b9f6698690170546.bindPopup(popup_dadedad7575d2adf0762d8a6a34089b4)
+        ;
+
+        
+    
+    
+            marker_8a449329b7ad8092b9f6698690170546.bindTooltip(
+                `<div>
+                     3. Filitosa (site préhistorique) (Mardi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_832d968a0fc7b06ae563c0b7335c19ce = L.marker(
+                [41.675, 8.902],
+                {}
+            ).addTo(feature_group_db76729635aea0efcca032c6824692e4);
+        
+    
+            var icon_605862ae04d9e26052943546ed956249 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_832d968a0fc7b06ae563c0b7335c19ce.setIcon(icon_605862ae04d9e26052943546ed956249);
+        
+    
+        var popup_26ebfd8d466ac14c3bbefd865021c025 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d5924f608cd70f6174d39aad5e9f7731 = $(`<div id="html_d5924f608cd70f6174d39aad5e9f7731" style="width: 100.0%; height: 100.0%;"><b>4. Propriano</b><br><i>Mardi</i><br>Port & plages; activités nautiques.</div>`)[0];
+            popup_26ebfd8d466ac14c3bbefd865021c025.setContent(html_d5924f608cd70f6174d39aad5e9f7731);
+        
+
+        marker_832d968a0fc7b06ae563c0b7335c19ce.bindPopup(popup_26ebfd8d466ac14c3bbefd865021c025)
+        ;
+
+        
+    
+    
+            marker_832d968a0fc7b06ae563c0b7335c19ce.bindTooltip(
+                `<div>
+                     4. Propriano (Mardi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_933bccaecd5d432ba9a1a82beef767e9 = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_9af31860817e9a2a045659c0b625d7bb = L.marker(
+                [41.628, 8.808],
+                {}
+            ).addTo(feature_group_933bccaecd5d432ba9a1a82beef767e9);
+        
+    
+            var icon_9952916ed763c7ab2992a4c799d66f0a = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_9af31860817e9a2a045659c0b625d7bb.setIcon(icon_9952916ed763c7ab2992a4c799d66f0a);
+        
+    
+        var popup_f07d624573891f00d40a33dca4ea289f = L.popup({"maxWidth": "100%"});
+
+        
+            var html_516983c017ec54ad5a0a62658e62dcbd = $(`<div id="html_516983c017ec54ad5a0a62658e62dcbd" style="width: 100.0%; height: 100.0%;"><b>5. Campomoro (tour génoise)</b><br><i>Mercredi</i><br>Balade jusqu'à la tour; criques idéales pour snorkeling.</div>`)[0];
+            popup_f07d624573891f00d40a33dca4ea289f.setContent(html_516983c017ec54ad5a0a62658e62dcbd);
+        
+
+        marker_9af31860817e9a2a045659c0b625d7bb.bindPopup(popup_f07d624573891f00d40a33dca4ea289f)
+        ;
+
+        
+    
+    
+            marker_9af31860817e9a2a045659c0b625d7bb.bindTooltip(
+                `<div>
+                     5. Campomoro (tour génoise) (Mercredi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_fb13b1bc9653e12fac78aab24bb6ad72 = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_627c74af947a94a61b84d6f00db9723c = L.marker(
+                [41.62, 8.972],
+                {}
+            ).addTo(feature_group_fb13b1bc9653e12fac78aab24bb6ad72);
+        
+    
+            var icon_97e02a4128591ca07a8c918458746bad = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_627c74af947a94a61b84d6f00db9723c.setIcon(icon_97e02a4128591ca07a8c918458746bad);
+        
+    
+        var popup_c35f5966f7558ce9d4223acc59c9211f = L.popup({"maxWidth": "100%"});
+
+        
+            var html_9a75afc0c6221c114d9c90bb60938c55 = $(`<div id="html_9a75afc0c6221c114d9c90bb60938c55" style="width: 100.0%; height: 100.0%;"><b>6. Sartène</b><br><i>Jeudi</i><br>Ville de caractère en granit; Place Porta.</div>`)[0];
+            popup_c35f5966f7558ce9d4223acc59c9211f.setContent(html_9a75afc0c6221c114d9c90bb60938c55);
+        
+
+        marker_627c74af947a94a61b84d6f00db9723c.bindPopup(popup_c35f5966f7558ce9d4223acc59c9211f)
+        ;
+
+        
+    
+    
+            marker_627c74af947a94a61b84d6f00db9723c.bindTooltip(
+                `<div>
+                     6. Sartène (Jeudi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_e88b5a319a2866b5247c9e52ffd1bf28 = L.marker(
+                [41.789, 9.215],
+                {}
+            ).addTo(feature_group_fb13b1bc9653e12fac78aab24bb6ad72);
+        
+    
+            var icon_74a947b16e150d7845e05cecebd0cb67 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_e88b5a319a2866b5247c9e52ffd1bf28.setIcon(icon_74a947b16e150d7845e05cecebd0cb67);
+        
+    
+        var popup_7a31321da9b6d4edbc507f374d4e6991 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2b34ef90f82885700bc41cbe04e9c32a = $(`<div id="html_2b34ef90f82885700bc41cbe04e9c32a" style="width: 100.0%; height: 100.0%;"><b>7. Col & Aiguilles de Bavella</b><br><i>Jeudi</i><br>Points de vue et boucles de randonnée (prévoir chaussures).</div>`)[0];
+            popup_7a31321da9b6d4edbc507f374d4e6991.setContent(html_2b34ef90f82885700bc41cbe04e9c32a);
+        
+
+        marker_e88b5a319a2866b5247c9e52ffd1bf28.bindPopup(popup_7a31321da9b6d4edbc507f374d4e6991)
+        ;
+
+        
+    
+    
+            marker_e88b5a319a2866b5247c9e52ffd1bf28.bindTooltip(
+                `<div>
+                     7. Col & Aiguilles de Bavella (Jeudi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_7bf2fa6360851065f7a42952d6009627 = L.marker(
+                [41.751, 9.183],
+                {}
+            ).addTo(feature_group_fb13b1bc9653e12fac78aab24bb6ad72);
+        
+    
+            var icon_ef4d82caf48c469b4da1105950d793ff = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_7bf2fa6360851065f7a42952d6009627.setIcon(icon_ef4d82caf48c469b4da1105950d793ff);
+        
+    
+        var popup_0724281f83e2fb698f1c05edb76964cd = L.popup({"maxWidth": "100%"});
+
+        
+            var html_f85366a22922fcf5a97fd7d249a9017b = $(`<div id="html_f85366a22922fcf5a97fd7d249a9017b" style="width: 100.0%; height: 100.0%;"><b>8. Zonza</b><br><i>Jeudi</i><br>Charmant village de montagne: base pratique pour Bavella.</div>`)[0];
+            popup_0724281f83e2fb698f1c05edb76964cd.setContent(html_f85366a22922fcf5a97fd7d249a9017b);
+        
+
+        marker_7bf2fa6360851065f7a42952d6009627.bindPopup(popup_0724281f83e2fb698f1c05edb76964cd)
+        ;
+
+        
+    
+    
+            marker_7bf2fa6360851065f7a42952d6009627.bindTooltip(
+                `<div>
+                     8. Zonza (Jeudi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_9320a2af3fdd03e524d31b9806003d06 = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_6c0e85ab5973a2ea927deaa8db2e09fc = L.marker(
+                [41.592, 9.279],
+                {}
+            ).addTo(feature_group_9320a2af3fdd03e524d31b9806003d06);
+        
+    
+            var icon_8c930652b543c3ca6b0242210bbf5693 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_6c0e85ab5973a2ea927deaa8db2e09fc.setIcon(icon_8c930652b543c3ca6b0242210bbf5693);
+        
+    
+        var popup_4e29d15ef10cda22f9afdd60ae151255 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_9f104d8bc7ef96c7668b9281a9a41b84 = $(`<div id="html_9f104d8bc7ef96c7668b9281a9a41b84" style="width: 100.0%; height: 100.0%;"><b>9. Porto-Vecchio</b><br><i>Vendredi</i><br>Citadelle, marina; idéal pour soirée.</div>`)[0];
+            popup_4e29d15ef10cda22f9afdd60ae151255.setContent(html_9f104d8bc7ef96c7668b9281a9a41b84);
+        
+
+        marker_6c0e85ab5973a2ea927deaa8db2e09fc.bindPopup(popup_4e29d15ef10cda22f9afdd60ae151255)
+        ;
+
+        
+    
+    
+            marker_6c0e85ab5973a2ea927deaa8db2e09fc.bindTooltip(
+                `<div>
+                     9. Porto-Vecchio (Vendredi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_99f2f350498354d6eee2a326a3d53472 = L.marker(
+                [41.56, 9.311],
+                {}
+            ).addTo(feature_group_9320a2af3fdd03e524d31b9806003d06);
+        
+    
+            var icon_357b8c03a1e9adcaf4d626e22ac7e935 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_99f2f350498354d6eee2a326a3d53472.setIcon(icon_357b8c03a1e9adcaf4d626e22ac7e935);
+        
+    
+        var popup_e94a9abbb07fbaaa33837b9e9b9169aa = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4c3be72d5ad4428d5afe12c746c665e1 = $(`<div id="html_4c3be72d5ad4428d5afe12c746c665e1" style="width: 100.0%; height: 100.0%;"><b>10. Palombaggia</b><br><i>Vendredi</i><br>Plage iconique (venir tôt en haute saison).</div>`)[0];
+            popup_e94a9abbb07fbaaa33837b9e9b9169aa.setContent(html_4c3be72d5ad4428d5afe12c746c665e1);
+        
+
+        marker_99f2f350498354d6eee2a326a3d53472.bindPopup(popup_e94a9abbb07fbaaa33837b9e9b9169aa)
+        ;
+
+        
+    
+    
+            marker_99f2f350498354d6eee2a326a3d53472.bindTooltip(
+                `<div>
+                     10. Palombaggia (Vendredi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_513a3c16f40157918b249643469c845d = L.marker(
+                [41.551, 9.279],
+                {}
+            ).addTo(feature_group_9320a2af3fdd03e524d31b9806003d06);
+        
+    
+            var icon_e5d55245f8fd8a96594c584848499472 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_513a3c16f40157918b249643469c845d.setIcon(icon_e5d55245f8fd8a96594c584848499472);
+        
+    
+        var popup_6b26812ae9798ccedfd2879ccc719148 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_67b299437e38053970e5de3454b6e4c2 = $(`<div id="html_67b299437e38053970e5de3454b6e4c2" style="width: 100.0%; height: 100.0%;"><b>11. Santa Giulia</b><br><i>Vendredi</i><br>Lagune peu profonde; activités nautiques.</div>`)[0];
+            popup_6b26812ae9798ccedfd2879ccc719148.setContent(html_67b299437e38053970e5de3454b6e4c2);
+        
+
+        marker_513a3c16f40157918b249643469c845d.bindPopup(popup_6b26812ae9798ccedfd2879ccc719148)
+        ;
+
+        
+    
+    
+            marker_513a3c16f40157918b249643469c845d.bindTooltip(
+                `<div>
+                     11. Santa Giulia (Vendredi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_86716add92bd6cc5e2144ecb1e717181 = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_7544710b8c278cdaae2cbd46a72d8447 = L.marker(
+                [41.387, 9.159],
+                {}
+            ).addTo(feature_group_86716add92bd6cc5e2144ecb1e717181);
+        
+    
+            var icon_169078f3a331fbab4050be902a1106b8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_7544710b8c278cdaae2cbd46a72d8447.setIcon(icon_169078f3a331fbab4050be902a1106b8);
+        
+    
+        var popup_00bf95653c74ba18eddebc93bf2a4d21 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_0db9a0ec2e7976fa8f5c48c89cfe5112 = $(`<div id="html_0db9a0ec2e7976fa8f5c48c89cfe5112" style="width: 100.0%; height: 100.0%;"><b>12. Bonifacio</b><br><i>Samedi</i><br>Citadelle et falaises; escalier du Roi d’Aragon (selon conditions).</div>`)[0];
+            popup_00bf95653c74ba18eddebc93bf2a4d21.setContent(html_0db9a0ec2e7976fa8f5c48c89cfe5112);
+        
+
+        marker_7544710b8c278cdaae2cbd46a72d8447.bindPopup(popup_00bf95653c74ba18eddebc93bf2a4d21)
+        ;
+
+        
+    
+    
+            marker_7544710b8c278cdaae2cbd46a72d8447.bindTooltip(
+                `<div>
+                     12. Bonifacio (Samedi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_397e5ddb7e755d97830e427925640494 = L.marker(
+                [41.323, 9.259],
+                {}
+            ).addTo(feature_group_86716add92bd6cc5e2144ecb1e717181);
+        
+    
+            var icon_494c6bddf7dc0ac385c41027db2c3812 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_397e5ddb7e755d97830e427925640494.setIcon(icon_494c6bddf7dc0ac385c41027db2c3812);
+        
+    
+        var popup_04b1d96283360328745c25858a87adcc = L.popup({"maxWidth": "100%"});
+
+        
+            var html_fd0faccc49388319460f219ccf335706 = $(`<div id="html_fd0faccc49388319460f219ccf335706" style="width: 100.0%; height: 100.0%;"><b>13. Îles Lavezzi (réserve)</b><br><i>Samedi</i><br>Sortie bateau; plages et snorkeling (selon météo/mer).</div>`)[0];
+            popup_04b1d96283360328745c25858a87adcc.setContent(html_fd0faccc49388319460f219ccf335706);
+        
+
+        marker_397e5ddb7e755d97830e427925640494.bindPopup(popup_04b1d96283360328745c25858a87adcc)
+        ;
+
+        
+    
+    
+            marker_397e5ddb7e755d97830e427925640494.bindTooltip(
+                `<div>
+                     13. Îles Lavezzi (réserve) (Samedi)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_f643795619c9d36ec6a03628e8b81925 = L.featureGroup(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var marker_35f99b227ec8dc4eb0a60dd1ed2828ab = L.marker(
+                [41.5, 9.097],
+                {}
+            ).addTo(feature_group_f643795619c9d36ec6a03628e8b81925);
+        
+    
+            var icon_233ef7e7bba9b1fbd86aa192d645837b = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_35f99b227ec8dc4eb0a60dd1ed2828ab.setIcon(icon_233ef7e7bba9b1fbd86aa192d645837b);
+        
+    
+        var popup_8278dd2c6e18c76a53b396a13f778e81 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d2dba82e4f1b9742ba3b97d953066841 = $(`<div id="html_d2dba82e4f1b9742ba3b97d953066841" style="width: 100.0%; height: 100.0%;"><b>14. Aéroport de Figari (départ)</b><br><i>Dimanche</i><br>Vol retour.</div>`)[0];
+            popup_8278dd2c6e18c76a53b396a13f778e81.setContent(html_d2dba82e4f1b9742ba3b97d953066841);
+        
+
+        marker_35f99b227ec8dc4eb0a60dd1ed2828ab.bindPopup(popup_8278dd2c6e18c76a53b396a13f778e81)
+        ;
+
+        
+    
+    
+            marker_35f99b227ec8dc4eb0a60dd1ed2828ab.bindTooltip(
+                `<div>
+                     14. Aéroport de Figari (départ) (Dimanche)
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var poly_line_4f86e5c70c3252d0044d5b6e73dfb20d = L.polyline(
+                [[41.919, 8.7386], [41.915, 8.579], [41.694, 8.889], [41.675, 8.902], [41.628, 8.808], [41.62, 8.972], [41.789, 9.215], [41.751, 9.183], [41.592, 9.279], [41.56, 9.311], [41.551, 9.279], [41.387, 9.159], [41.323, 9.259], [41.5, 9.097]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            poly_line_4f86e5c70c3252d0044d5b6e73dfb20d.bindTooltip(
+                `<div>
+                     Itinéraire conseillé
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var tile_layer_1838c2d1ae5eba94eaa998a01d089754 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_8b1d267c283e0001a6323f8ff2612a3a = new L.Control.MiniMap(
+                tile_layer_1838c2d1ae5eba94eaa998a01d089754,
+                {"autoToggleDisplay": false, "centerFixed": false, "collapsedHeight": 25, "collapsedWidth": 25, "height": 150, "minimized": true, "position": "bottomright", "toggleDisplay": true, "width": 150, "zoomAnimation": false, "zoomLevelOffset": -5}
+            );
+            map_589d0eecd6507813925688a60ad97211.addControl(mini_map_8b1d267c283e0001a6323f8ff2612a3a);
+        
+    
+            L.control.fullscreen(
+                {"forceSeparateButton": false, "position": "topleft", "title": "Full Screen", "titleCancel": "Exit Full Screen"}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+        
+    
+            var measure_control_aa74e2c7bf857c3f4c4a971aa3fca1f6 = new L.Control.Measure(
+                {"position": "topleft", "primaryAreaUnit": "sqmeters", "primaryLengthUnit": "kilometers", "secondaryAreaUnit": "acres", "secondaryLengthUnit": "miles"});
+            map_589d0eecd6507813925688a60ad97211.addControl(measure_control_aa74e2c7bf857c3f4c4a971aa3fca1f6);
+
+        
+    
+            var locate_control_9af83707168892d38cd430506a5f0349 = L.control.locate(
+                {}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+            
+        
+    
+            var layer_control_246b5261707947d2f4aecee0d4c5debd = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_841fd29b28e41e425032a51fc1a0ed8b,
+                    "Clair (CartoDB)" : tile_layer_d2cf23e1d9211249973bcca676f448f1,
+                    "Sombre (CartoDB)" : tile_layer_6d7b84c514b7e4953f90b90c9c0ccb9e,
+                },
+                overlays :  {
+                    "Lundi" : feature_group_7ba1e3027c01a4bac0b6d510581cb1ee,
+                    "Mardi" : feature_group_db76729635aea0efcca032c6824692e4,
+                    "Mercredi" : feature_group_933bccaecd5d432ba9a1a82beef767e9,
+                    "Jeudi" : feature_group_fb13b1bc9653e12fac78aab24bb6ad72,
+                    "Vendredi" : feature_group_9320a2af3fdd03e524d31b9806003d06,
+                    "Samedi" : feature_group_86716add92bd6cc5e2144ecb1e717181,
+                    "Dimanche" : feature_group_f643795619c9d36ec6a03628e8b81925,
+                },
+            };
+            L.control.layers(
+                layer_control_246b5261707947d2f4aecee0d4c5debd.base_layers,
+                layer_control_246b5261707947d2f4aecee0d4c5debd.overlays,
+                {"autoZIndex": true, "collapsed": false, "position": "topright"}
+            ).addTo(map_589d0eecd6507813925688a60ad97211);
+            tile_layer_d2cf23e1d9211249973bcca676f448f1.remove();
+            tile_layer_6d7b84c514b7e4953f90b90c9c0ccb9e.remove();
+        
+    
+            map_589d0eecd6507813925688a60ad97211.fitBounds(
+                [[41.919, 8.7386], [41.915, 8.579], [41.694, 8.889], [41.675, 8.902], [41.628, 8.808], [41.62, 8.972], [41.789, 9.215], [41.751, 9.183], [41.592, 9.279], [41.56, 9.311], [41.551, 9.279], [41.387, 9.159], [41.323, 9.259], [41.5, 9.097]],
+                {}
+            );
+        
+</script>
+</html>
